@@ -28,6 +28,8 @@ vim.o.smartcase = true
 vim.o.laststatus = 2
 -- コマンドラインの行数を設定する
 vim.o.cmdheight = 1
+-- 長い行を折り返さない
+vim.o.wrap = false
 -- カーソル移動の動作を変更
 vim.o.whichwrap = "b,s,h,l,<,>,[,]"
 -- ファイルを閉じてもundoできるようにする

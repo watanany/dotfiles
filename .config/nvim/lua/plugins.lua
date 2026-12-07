@@ -84,6 +84,14 @@ return {
     name = "catppuccin",
     priority = 1000,
     config = function()
+      -- 画面を分けたときに今いるウィンドウが分かるよう、ほかのウィンドウの背景を少し暗くする
+      require("catppuccin").setup({
+        dim_inactive = { enabled = true },
+        -- ウィンドウの境目の線を、背景と見分けられる灰色にする
+        custom_highlights = function(colors)
+          return { WinSeparator = { fg = colors.surface1 } }
+        end,
+      })
       vim.cmd.colorscheme "catppuccin-mocha"
     end,
     enabled = true,
@@ -136,16 +144,55 @@ return {
     dependencies = {
       "nvim-tree/nvim-web-devicons",
     },
-    opts = {
-      options = {
-        component_separators = { left = "|", right = "|" },
-        section_separators = { left = "", right = "" },
-      },
-      sections = {
-        lualine_b = { "diff", "diagnostics" },
-        lualine_c = { { "filename", path = 3 } },
-      },
-    },
+    opts = function()
+      -- 上下に分けたときの境目が分かるよう、今いないウィンドウの statusline の背景を灰色にする
+      local theme = require("lualine.themes.catppuccin-mocha")
+      local palette = require("catppuccin.palettes").get_palette("mocha")
+      theme.inactive = vim.tbl_map(function(s)
+        return vim.tbl_extend("force", s, { bg = palette.surface0 })
+      end, theme.inactive)
+
+      -- ターミナルは、バッファ名(term://…)の代わりにプログラムが付けたタイトルを出す
+      -- claude なら会話のタイトルになる(zmx や dtach の中でも届く)
+      -- kocmd のウィンドウは、普通に分割したウィンドウと見分けられるよう kocmd の名前を前に付ける
+      -- タイトルが付く前の b:term_title はバッファ名と同じなので、付いていないものとして扱う
+      -- 長いタイトルはウィンドウの幅に収まらずチラつくので、30 文字で切る
+      local function terminal_name()
+        local raw = vim.b.term_title or ""
+        local title = vim.fn.strchars(raw) > 30 and vim.fn.strcharpart(raw, 0, 30) .. "…" or raw
+        local titled = title ~= "" and not vim.startswith(title, "term://")
+        local kocmd = vim.b.kocmd_name
+        if kocmd and titled then
+          return ("kocmd: %s  %s"):format(kocmd, title)
+        elseif kocmd then
+          return "kocmd: " .. kocmd
+        elseif titled then
+          return title
+        else
+          return vim.api.nvim_buf_get_name(0)
+        end
+      end
+      local name = {
+        { "filename", path = 3, cond = function() return vim.bo.buftype ~= "terminal" end },
+        { terminal_name, cond = function() return vim.bo.buftype == "terminal" end },
+      }
+      return {
+        options = {
+          theme = theme,
+          component_separators = { left = "|", right = "|" },
+          section_separators = { left = "", right = "" },
+        },
+        sections = {
+          lualine_b = { "diff", "diagnostics" },
+          lualine_c = name,
+        },
+        -- 画面に並ぶ claude はほとんどが非アクティブなので、こちらにも同じ表示を使う
+        inactive_sections = {
+          lualine_c = name,
+          lualine_x = { "location" },
+        },
+      }
+    end,
     enabled = true,
   },
 
@@ -232,17 +279,11 @@ return {
         -- (デフォルトはlastused順で隣のwindowに開きうる)
         main = { current = true },
         sources = {
-          -- Claude Code の会話の一覧(vim.ui.select の kind)を他の picker と同じ大きさで出し、会話をプレビューする
+          -- Claude Code の会話の一覧(vim.ui.select の kind)を他の picker と同じ大きさで出す
           select = {
             kinds = {
               claude_session = {
                 layout = { preset = "telescope" },
-                preview = function(ctx)
-                  ctx.preview:reset()
-                  ctx.preview:set_title(ctx.item.item.title)
-                  require("claude-history.preview").render_preview(ctx.buf, ctx.win, ctx.item.item)
-                  ctx.preview:highlight({ ft = "markdown" })
-                end,
               },
             },
           },
@@ -492,7 +533,7 @@ return {
           position = "float",
           size = { width = 0.95, height = 0.95 },
         },
-        -- claude-term の dtach の中で動かす。起動のたびに新しいソケットを作るので、cmd は関数で渡す
+        -- claude-term の zmx の中で動かす。起動のたびに新しいセッションを作るので、cmd は関数で渡す
         -- セッションに保存し、読み込み時は動いている claude につなぎ直す(止まっていれば元の会話を --resume で再開する)
         claude = {
           cmd = function()
@@ -515,14 +556,15 @@ return {
     dev = true,
   },
 
-  -- Claude Code を dtach の中で動かし、Neovim を閉じても止めない。会話の一覧・resume・つなぎ直し(自作プラグイン)
+  -- Claude Code を zmx の中で動かし、Neovim を閉じても止めない。会話の一覧・resume・つなぎ直し(自作プラグイン)
+  -- zmx はつなぎ直したときに前の出力を戻すので、dtach より使いやすい。前に dtach で起動した claude にもつなぎ直せる
   -- 起動時のセッション読み込みで claude の terminal をつなぎ直すため、遅延ロードしない
   {
     "watanany/claude-term.nvim",
     main = "claude-term",
     lazy = false,
     opts = {
-      dtach = true,
+      backend = "zmx",
       -- 起動時の通知はすぐ消えて :ClaudeAttach を打つ間がないので出さない。裏の claude は <Leader>ad で見る
       notify_detached = false,
       -- kocmd の terminal は kocmd が自分でセッションファイルを書き換えるので、claude-term では扱わない
@@ -530,15 +572,6 @@ return {
         return vim.b[buf].kocmd_name ~= nil
       end,
     },
-    dev = true,
-  },
-
-  -- Claude Code の会話の live grep と AI 検索(自作プラグイン)
-  {
-    "watanany/claude-history.nvim",
-    main = "claude-history",
-    dependencies = { "folke/snacks.nvim", "watanany/claude-term.nvim" },
-    opts = {},
     dev = true,
   },
 
@@ -760,13 +793,10 @@ return {
       vim.api.nvim_create_autocmd("FileType", {
         pattern = "markdown",
         callback = function()
-          vim.cmd("TableModeEnable")
+          -- markdown を複数開くと "Table Mode Enabled" が開いた数だけ出て Enter を求められるので、silent で呼ぶ
+          vim.api.nvim_cmd({ cmd = "TableModeEnable", mods = { silent = true } }, {})
         end,
       })
-      -- プラグイン初回ロードを引き起こしたバッファにも適用
-      if vim.bo.filetype == "markdown" then
-        vim.cmd("TableModeEnable")
-      end
     end,
   },
 
