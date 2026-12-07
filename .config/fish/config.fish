@@ -69,6 +69,9 @@ if status is-interactive
 
     #;;; Rust
     set -gx PATH "$HOME/.cargo/bin" $PATH
+    if test -d /opt/homebrew/opt/rustup/bin
+        set -gx PATH /opt/homebrew/opt/rustup/bin $PATH
+    end
 
     #;;; Bun
     set -gx BUN_INSTALL "$HOME/.bun"
