@@ -3,18 +3,37 @@ tap "k1low/tap", "https://github.com/k1LoW/homebrew-tap"
 tap "ldayton/dippy"
 tap "lightdash/lightdash"
 tap "modem-dev/tap"
+tap "neurosnap/tap"
+tap "oven-sh/bun"
+tap "raine/claude-history"
 tap "terraform-linters/tap"
+# Static analysis and lint tool, for (ba)sh scripts
+brew "shellcheck"
+# Static checker for GitHub Actions workflow files
+brew "actionlint"
 # Securely store and access AWS credentials in development environments
 brew "aws-vault"
 # Official Amazon AWS command-line interface
 brew "awscli"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
+# Incredibly fast JavaScript runtime, bundler, test runner, and package manager
+brew "bun"
+# Inject bugs and see if your tests catch them
+brew "cargo-mutants"
+# Next-generation test runner for Rust
+brew "cargo-nextest"
 # Create and run Linux containers using lightweight virtual machines
 brew "container"
 # Convert DBML file to SQL and vice versa
 brew "dbml-cli"
-# Detach a program from its terminal and reattach later
+# Secure runtime for JavaScript and TypeScript
+brew "deno"
+# Diff that understands syntax
+brew "difftastic"
+# Load/unload environment variables based on $PWD
+brew "direnv"
+# Emulates the detach feature of screen
 brew "dtach"
 # Modern, maintained replacement for ls
 brew "eza"
@@ -36,8 +55,12 @@ brew "glow"
 brew "herdr"
 # Command-line benchmarking tool
 brew "hyperfine"
+# Tools and libraries to manipulate images in select formats
+brew "imagemagick"
 # Git-compatible distributed version control system
 brew "jj"
+# Handy way to save and run project-specific commands
+brew "just"
 # Lazier way to manage everything docker
 brew "lazydocker"
 # Simple terminal UI for git commands
@@ -50,20 +73,22 @@ brew "luarocks"
 brew "mise"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
+# Create, run, and share large language models (LLMs)
+brew "ollama"
 # Apache Parquet command-line tools and utilities
 brew "parquet-cli"
 # PDF rendering library (based on the xpdf-3.0 code base)
 brew "poppler"
 # Framework for managing multi-language pre-commit hooks
 brew "pre-commit"
+# Simple, powerful, pipelined SQL replacement
+brew "prqlc"
 # Show ps output as a tree
 brew "pstree"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
 # Rust toolchain installer
 brew "rustup"
-# Static analysis and lint tool, for (ba)sh scripts
-brew "shellcheck"
 # Autoformat shell script source code
 brew "shfmt"
 # CLI for snowflake
@@ -92,10 +117,12 @@ brew "hashicorp/tap/terraform-ls", trusted: true
 brew "k1low/tap/git-wt", trusted: true
 # Auto-approve safe shell commands for AI coding assistants
 brew "ldayton/dippy/dippy", trusted: true
-# CLI for the Lightdash BI platform
-brew "lightdash/lightdash/lightdash", trusted: true
 # Desktop-inspired terminal diff viewer for agent-authored changesets
 brew "modem-dev/tap/hunk", trusted: true
+# Session attach/detach for the terminal
+brew "neurosnap/tap/zmx", trusted: true
+# Fuzzy-search Claude Code conversation history from the terminal
+brew "raine/claude-history/claude-history", trusted: true
 # Password manager that keeps all passwords secure behind one password
 cask "1password"
 # Enable Windows-like alt-tab
@@ -112,8 +139,12 @@ cask "claude-code@latest"
 cask "cmux"
 # OpenAI's coding agent that runs in your terminal
 cask "codex"
+# Native document editor
+cask "craft"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
+# Vector graphics editor
+cask "inkscape"
 # Blocks all Keyboard and TouchBar input
 cask "keyboardcleantool"
 # GPU-based terminal emulator
@@ -153,3 +184,10 @@ vscode "pkief.material-icon-theme"
 vscode "tinkertrain.theme-panda"
 vscode "vscodevim.vim"
 vscode "vstirbu.vscode-mermaid-preview"
+cargo "dev-checks"
+cargo "leani"
+uv "leani[jupyter]"
+npm "@lightdash/cli"
+npm "@salesforce/cli"
+npm "corepack"
+npm "prettier"
