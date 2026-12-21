@@ -29,13 +29,11 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 
 -- ターミナルを開いた時にinsertモードを開始する
 vim.api.nvim_create_autocmd("TermOpen", {
-  pattern = "",
   command = "startinsert",
 })
 
 -- ターミナルを開いた時に行番号を非表示にする
 vim.api.nvim_create_autocmd("TermOpen", {
-  pattern = "",
   command = "setlocal nonumber norelativenumber",
 })
 
@@ -62,7 +60,6 @@ vim.api.nvim_create_autocmd("FileType", {
 
 -- 開発用
 -- vim.api.nvim_create_autocmd("DirChanged", {
---   pattern = "",
 --   callback = function()
 --     print(string.format("[DEBUG-DEBUG-DEBUG] CWD = %s", vim.fn.getcwd()))
 --   end,
