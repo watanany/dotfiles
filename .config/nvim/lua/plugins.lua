@@ -109,11 +109,8 @@ return {
         mode = "tabs",
         numbers = "ordinal",
 
-        -- タブ名を整形する：タブのcwdからプロジェクト名を引き、末尾セグメントのみ表示する。
-        -- フォーカス中のバッファに依存しないので、terminal buffer(fish/claude等)に
-        -- フォーカスを移してもラベルが変わらない。
         name_formatter = function(buf)
-          -- このバッファが属するタブ番号を特定する(1番最初)
+          -- このバッファが属するタブ番号を特定する(1番最初の)
           local tabnr
           for i, tp in ipairs(vim.api.nvim_list_tabpages()) do
             local win = vim.api.nvim_tabpage_get_win(tp)
@@ -123,12 +120,21 @@ return {
             end
           end
 
-          -- タブのcwd(tab-local cwdが無ければglobal cwd)からプロジェクト名を取る
           local cwd = tabnr and vim.fn.getcwd(-1, tabnr) or vim.fn.getcwd()
           local root = vim.fs.root(cwd, { ".git" }) or cwd
           local name = vim.fs.basename(root)
-          local parts = vim.split(name, "-")
-          return parts[#parts]
+
+          local ok, local_config = pcall(require, "local")
+          local tab_label = (ok and type(local_config) == "table" and local_config.tab_label) or {}
+          local aliases = tab_label.aliases or {}
+          local strip_prefixes = tab_label.strip_prefixes or {}
+
+          return aliases[name]
+            or vim.iter(strip_prefixes)
+              :filter(function(prefix) return vim.startswith(name, prefix) end)
+              :map(function(prefix) return name:sub(#prefix + 1) end)
+              :next()
+            or name
         end,
 
         show_buffer_icons = true,

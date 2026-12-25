@@ -15,3 +15,5 @@ local_config.fish
 .config/herdr/*
 !.config/herdr/config.toml
 
+
+/.config/nvim/lua/local.lua
