@@ -812,6 +812,9 @@ return {
     dependencies = {
       "folke/snacks.nvim",
     },
+    config = function()
+      require("livepreview.config").set({ dynamic_root = true })
+    end,
   },
 
   -- 画像をneovim内で表示
