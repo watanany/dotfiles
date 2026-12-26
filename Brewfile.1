@@ -1,3 +1,5 @@
+tap "clojure/tools"
+tap "d12frosted/emacs-plus", trusted: true
 tap "hashicorp/tap"
 tap "k1low/tap", "https://github.com/k1LoW/homebrew-tap"
 tap "modem-dev/tap"
@@ -5,6 +7,8 @@ tap "neurosnap/tap"
 tap "oven-sh/bun"
 tap "raine/claude-history"
 tap "terraform-linters/tap"
+# Run your GitHub Actions locally
+brew "act"
 # Static analysis and lint tool, for (ba)sh scripts
 brew "shellcheck"
 # Static checker for GitHub Actions workflow files
@@ -15,66 +19,156 @@ brew "aws-vault"
 brew "awscli"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
+# GNU binary tools for native development
+brew "binutils"
 # Incredibly fast JavaScript runtime, bundler, test runner, and package manager
 brew "bun"
 # Inject bugs and see if your tests catch them
 brew "cargo-mutants"
 # Next-generation test runner for Rust
 brew "cargo-nextest"
+# Cross-platform make
+brew "cmake"
 # Create and run Linux containers using lightweight virtual machines
 brew "container"
+# GNU File, Shell, and Text utilities
+brew "coreutils"
+# Open-source, cross-platform JavaScript runtime environment
+brew "node"
 # Convert DBML file to SQL and vice versa
 brew "dbml-cli"
 # Diff that understands syntax
 brew "difftastic"
+# File comparison utilities
+brew "diffutils"
 # Load/unload environment variables based on $PWD
 brew "direnv"
 # Emulates the detach feature of screen
 brew "dtach"
+# Functional programming language for building browser-based GUIs
+brew "elm"
 # Modern, maintained replacement for ls
 brew "eza"
+# Simple, fast and user-friendly alternative to find
+brew "fd"
+# Play, record, convert, and stream select audio and video codecs
+brew "ffmpeg"
+# Collection of GNU find, xargs, and locate
+brew "findutils"
+# User-friendly command-line shell for UNIX-like operating systems
+brew "fish"
 # Command-line fuzzy finder written in Go
 brew "fzf"
+# GitHub command-line tool
+brew "gh"
 # Installer for the general purpose language Haskell
 brew "ghcup"
+# Remote repository management made easy
+brew "ghq"
+# Distributed revision control system
+brew "git"
+# Syntax-highlighting pager for git and diff output
+brew "git-delta"
 # Quickly rewrite git repository history
 brew "git-filter-repo"
+# Prevents you from committing sensitive information to a git repo
+brew "git-secrets"
 # Render markdown on the CLI
 brew "glow"
+# Command-line option parsing utility
+brew "gnu-getopt"
+# GNU implementation of the famous stream editor
+brew "gnu-sed"
+# GNU version of the tar archiving utility
+brew "gnu-tar"
+# GNU implementation of time utility
+brew "gnu-time"
+# Open source programming language to build simple/reliable/efficient software
+brew "go"
+# GNU grep, egrep and fgrep
+brew "grep"
+# Popular GNU data compression program
+brew "gzip"
+# OpenType text shaping engine
+brew "harfbuzz"
 # Agent multiplexer that lives in your terminal
 brew "herdr"
 # Command-line benchmarking tool
 brew "hyperfine"
+# Tools and libraries to manipulate images in select formats
+brew "imagemagick"
 # Git-compatible distributed version control system
 brew "jj"
+# Lightweight and flexible command-line JSON processor
+brew "jq"
 # Handy way to save and run project-specific commands
 brew "just"
 # Simple terminal UI for git commands
 brew "lazygit"
+# Development kit for the Java programming language
+brew "openjdk"
+# Build tool for Clojure
+brew "leiningen"
+# Postgres C API library
+brew "libpq"
+# Library to render SVG files using Cairo
+brew "librsvg"
+# Language Server for the Lua language
+brew "lua-language-server"
 # Package manager for the Lua programming language
 brew "luarocks"
+# Mac App Store command-line interface
+brew "mas"
+# Polyglot runtime manager (asdf rust clone)
+brew "mise"
+# Collection of tools that nobody wrote when UNIX was young
+brew "moreutils"
+# Ambitious Vim-fork focused on extensibility and agility
+brew "neovim"
 # Apache Parquet command-line tools and utilities
 brew "parquet-cli"
+# Perl compatible regular expressions library
+brew "pcre"
+# Package compiler and linker metadata toolkit
+brew "pkgconf"
 # Framework for managing multi-language pre-commit hooks
 brew "pre-commit"
 # Simple, powerful, pipelined SQL replacement
 brew "prqlc"
 # Show ps output as a tree
 brew "pstree"
+# Strongly typed programming language that compiles to JavaScript
+brew "purescript"
+# Python interface to Tcl/Tk
+brew "python-tk@3.11"
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
+# Readline wrapper: adds readline support to tools that lack it
+brew "rlwrap"
 # Rust toolchain installer
 brew "rustup"
 # Autoformat shell script source code
 brew "shfmt"
 # CLI for snowflake
 brew "snowflake-cli"
+# Terminal multiplexer
+brew "tmux"
+# Display directories as trees (with optional color/HTML output)
+brew "tree"
+# Parser generator tool
+brew "tree-sitter-cli"
 # Vulnerability scanner for container images, file systems, and Git repos
 brew "trivy"
 # Extremely fast Python type checker, written in Rust
 brew "ty"
 # Extremely fast Python package installer and resolver, written in Rust
 brew "uv"
+# Internet file retriever
+brew "wget"
 # Language Server for Yaml Files
 brew "yaml-language-server"
+# Process YAML, JSON, XML, CSV and properties documents from the CLI
+brew "yq"
 # Pluggable terminal workspace, with terminal multiplexer as the base feature
 brew "zellij"
 # Shell extension to navigate your filesystem faster
@@ -89,31 +183,85 @@ brew "modem-dev/tap/hunk", trusted: true
 brew "neurosnap/tap/zmx", trusted: true
 # Fuzzy-search Claude Code conversation history from the terminal
 brew "raine/claude-history/claude-history", trusted: true
-# Privacy-focused web browser
+# Password manager that keeps all passwords secure behind one password
+cask "1password"
+# Enable Windows-like alt-tab
+cask "alt-tab"
+# Memory training application
+cask "anki"
+# Application uninstaller
+cask "appcleaner"
+# Web browser focusing on privacy
 cask "brave-browser"
-# Team communication and collaboration tool
-cask "slack"
+# Anthropic's official Claude AI desktop app
+cask "claude"
+# Terminal-based AI coding assistant
+cask "claude-code@latest"
+# Ghostty-based terminal with vertical tabs and notifications for AI coding agents
+cask "cmux"
+# Native document editor
+cask "craft"
+# App to build and share containerised applications and microservices
+cask "docker-desktop"
+# Client for the Dropbox cloud storage service
+cask "dropbox"
+# Monospaced coding typeface with ligatures for programming operators
+cask "font-fira-code"
+# Terminal emulator that uses platform-native UI and GPU acceleration
+cask "ghostty"
 # Terminal emulator as alternative to Apple's Terminal app
 cask "iterm2"
-# Native Gmail client
-cask "mimestream"
-# Fast, GPU-based terminal emulator
-cask "kitty"
-# Application uninstaller that removes all app-related files
-cask "appcleaner"
-# Monospace font with programming ligatures
-cask "font-fira-code"
-# Oracle build of the Java Development Kit
-cask "oracle-jdk"
-# Eclipse Temurin build of the Java Development Kit
-cask "temurin"
-# Command-line client for connecting to Snowflake
-cask "snowflake-snowsql"
-# Pluggable Terraform linter
-cask "terraform-linters/tap/tflint", trusted: true
-# Multiplayer code editor
-cask "zed"
 # Blocks all Keyboard and TouchBar input
 cask "keyboardcleantool"
+# GPU-based terminal emulator
+cask "kitty"
+# Native app email client for Gmail
+cask "mimestream"
+# App to write, plan, collaborate, and get organised
+cask "notion"
+# Calendar for professionals and teams
+cask "notion-calendar"
+# Knowledge base that works on top of a local folder of plain text Markdown files
+cask "obsidian"
+# JDK from Oracle
+cask "oracle-jdk"
+# Team communication and collaboration software
+cask "slack"
+# Command-line client for connecting to Snowflake
+cask "snowflake-snowsql"
+# JDK from the Eclipse Foundation (Adoptium)
+cask "temurin"
+# Pluggable Terraform linter
+cask "terraform-linters/tap/tflint", trusted: true
+# Open-source code editor
+cask "visual-studio-code"
+# Multiplayer code editor
+cask "zed"
+mas "1Password for Safari", id: 1569813296
+mas "AdGuard for Safari", id: 1440147259
+mas "Amphetamine", id: 937984704
+mas "Bear", id: 1091189122
+mas "Bitwarden", id: 1352778147
+mas "Craft Web Clipper", id: 6748613311
+mas "Dark Reader for Safari", id: 1438243180
+mas "Keynote", id: 409183694
+mas "Kindle", id: 302584613
+mas "Kindle Classic", id: 405399194
 mas "LINE", id: 539883307
+mas "Magnet", id: 441258766
+mas "Marked", id: 6747497179
+mas "Marked 2", id: 890031187
+mas "Numbers", id: 409203825
+mas "OneTab", id: 1540160809
+mas "Pages", id: 409201541
+mas "Spark", id: 1176895641
+mas "Swift Playground", id: 1496833156
+mas "The Unarchiver", id: 425424353
+mas "Things", id: 904280696
+mas "Toggl Track", id: 1291898086
+mas "TweetDeck", id: 485812721
+mas "Ulysses", id: 1225570693
+mas "Vimari", id: 1480933944
+mas "waifu2x", id: 1286485858
 npm "@lightdash/cli"
+npm "spago"
